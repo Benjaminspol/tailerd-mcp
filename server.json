@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benjaminspol/tailerd",
+  "title": "Tailerd",
+  "description": "Swedish second-hand garment market pricing, sizing, shrinkage, haggle offers & store inventory.",
+  "repository": {
+    "url": "https://github.com/Benjaminspol/tailerd-mcp",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp"
+    }
+  ]
+}
