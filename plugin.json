@@ -1,0 +1,17 @@
+{
+  "name": "tailerd",
+  "displayName": "Tailerd Fashion & Second-Hand Intelligence",
+  "version": "1.0.0",
+  "description": "Swedish second-hand garment market pricing in SEK, true sizing & wool shrinkage checks, cross-platform search, haggle offers, and store inventory.",
+  "author": {
+    "name": "Tailerd UF",
+    "url": "https://www.tailerd.se"
+  },
+  "homepage": "https://www.tailerd.se",
+  "repository": "https://github.com/Benjaminspol/tailerd-mcp",
+  "suggestedPrompts": [
+    "Is 700 SEK a fair price for Acne Studios jeans in good condition?",
+    "Check if a size L Filippa K merino sweater with 50 cm chest width has shrunk",
+    "Find Acne Studios wool scarves on Swedish second-hand platforms, excluding multicolor logos"
+  ]
+}

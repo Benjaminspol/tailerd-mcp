@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "tailerd": {
+      "serverUrl": "https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp"
+    }
+  }
+}

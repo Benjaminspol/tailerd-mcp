@@ -24,8 +24,20 @@
 claude mcp add --transport http --scope user tailerd https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp
 ```
 
-### Antigravity / Cursor / Windsurf / Claude Desktop
-Add to your MCP config (`mcp_config.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`):
+### Antigravity (Plugin or `mcp_config.json`)
+This repository is also a ready-to-install Antigravity plugin (`plugin.json` + `mcp_config.json` + `skills/tailerd-fashion/SKILL.md`). Or add directly to `mcp_config.json`:
+```json
+{
+  "mcpServers": {
+    "tailerd": {
+      "serverUrl": "https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp"
+    }
+  }
+}
+```
+
+### Cursor / Windsurf / Claude Desktop
+Add to your MCP config (`.cursor/mcp.json` or `claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
@@ -35,7 +47,6 @@ Add to your MCP config (`mcp_config.json`, `.cursor/mcp.json`, or `claude_deskto
   }
 }
 ```
-*(If your client expects `serverUrl` instead of `url`, use `"serverUrl": "https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp"`.)*
 
 ### OpenAI Codex (`~/.codex/config.toml`)
 ```toml
