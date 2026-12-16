@@ -1,22 +1,31 @@
-# Tailerd MCP Server
+# Tailerd MCP — Fashion & Second-Hand Intelligence for AI Agents
 
-**Swedish second-hand fashion market intelligence for AI assistants** — real market price verification in SEK, true size & wool shrinkage checks, cross-platform second-hand search (Vinted, Plick, Sellpy), polite Swedish haggle offers, and physical store inventory (Stadsmissionen).
+[![MCP Streamable HTTP](https://img.shields.io/badge/MCP-Streamable%20HTTP-0E9F6E)](https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-- **Remote Endpoint (Streamable HTTP):** `https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp`
-- **Public Tier:** 5 read-only tools + market stats resource work out of the box with no API key (60 req/min per IP).
-- **GPU Image Forensics (`forensic_image_verify`):** Requires an API key (`X-API-Key` or `Authorization: Bearer`) — request one at [tailerd.se/b2b](https://www.tailerd.se/b2b).
+**The fashion & circular resale intelligence MCP server.** Give Claude, Antigravity, Codex, Cursor, Windsurf, or any MCP-compatible AI agent instant access to:
+
+- **Verified second-hand market pricing in SEK** (`FYND` / `RÄTT_PRIS` / `ÖVERPRIS` / `SUPERFYND`)
+- **True garment sizing & wool/cashmere shrinkage detection** from chest width in cm
+- **Cross-platform second-hand search** across Vinted, Plick, and Sellpy with duplicate clustering
+- **Polite Swedish haggle offers** computed from real clearing-price curves
+- **Physical store inventory** (Stadsmissionen) for local 24h holds
+- **Garment photo forensics** (brand, material, defects, authenticity indicator — API key tier)
+
+**Live Public Endpoint:** `https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp`
+*(5 read-only tools + market stats resource are open with zero auth at 60 req/min per IP. GPU image forensics requires an API key from [tailerd.se/b2b](https://www.tailerd.se/b2b).)*
 
 ---
 
-## Quick Setup (All Major AI Clients)
+## Quick Install
 
 ### Claude Code
 ```bash
 claude mcp add --transport http --scope user tailerd https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp
 ```
 
-### Antigravity / Cursor / Claude Desktop (`mcpServers` JSON)
-Add to your `mcp_config.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`:
+### Antigravity / Cursor / Windsurf / Claude Desktop
+Add to your MCP config (`mcp_config.json`, `.cursor/mcp.json`, or `claude_desktop_config.json`):
 ```json
 {
   "mcpServers": {
@@ -26,7 +35,7 @@ Add to your `mcp_config.json`, `.cursor/mcp.json`, or `claude_desktop_config.jso
   }
 }
 ```
-*(If your client requires `serverUrl` instead of `url`, use `"serverUrl": "https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp"`.)*
+*(If your client expects `serverUrl` instead of `url`, use `"serverUrl": "https://benjaminspol--tailerd-stitch-core-web.us-east.modal.run/mcp"`.)*
 
 ### OpenAI Codex (`~/.codex/config.toml`)
 ```toml
@@ -53,7 +62,32 @@ npx @modelcontextprotocol/inspector https://benjaminspol--tailerd-stitch-core-we
 
 ---
 
-## Available Tools & Resources
+## Example Prompts
+
+- *"Is 700 SEK a fair price for Acne Studios jeans in good condition?"*
+- *"Check if this size L Filippa K merino wool sweater with 50 cm chest width has shrunk."*
+- *"Find Acne Studios wool scarves on Swedish second-hand platforms, excluding multicolor logos."*
+- *"Generate a polite Swedish haggle message for listing `1`."*
+
+Example verified response from `verify_garment_price`:
+```json
+{
+  "estimated_market_median_sek": 400,
+  "fair_price_range_sek": [260, 580],
+  "price_delta_pct": 75.2,
+  "verdict": "RÄTT_PRIS",
+  "confidence": "medel",
+  "expected_sale_price_sek": 308,
+  "recommended_max_bid_sek": 360,
+  "sample_size": 97,
+  "data_source": "comps",
+  "tailerd_url": "https://www.tailerd.se/?q=Acne%20Studios%20Jeans"
+}
+```
+
+---
+
+## Tools & Resources
 
 | Tool | Access | Description |
 |---|---|---|
