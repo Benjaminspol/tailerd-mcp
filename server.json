@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.benjaminspol/tailerd",
+  "name": "io.github.Benjaminspol/tailerd",
   "title": "Tailerd",
   "description": "Swedish second-hand garment market pricing, sizing, shrinkage, haggle offers & store inventory.",
   "repository": {
