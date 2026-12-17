@@ -78,7 +78,7 @@ npx @modelcontextprotocol/inspector https://benjaminspol--tailerd-stitch-core-we
 - *"Is 700 SEK a fair price for Acne Studios jeans in good condition?"*
 - *"Check if this size L Filippa K merino wool sweater with 50 cm chest width has shrunk."*
 - *"Find Acne Studios wool scarves on Swedish second-hand platforms, excluding multicolor logos."*
-- *"Generate a polite Swedish haggle message for listing `1`."*
+- *"Generate a polite Swedish haggle message for the cheapest listing from a search."*
 
 Example verified response from `verify_garment_price`:
 ```json
@@ -86,13 +86,14 @@ Example verified response from `verify_garment_price`:
   "estimated_market_median_sek": 400,
   "fair_price_range_sek": [260, 580],
   "price_delta_pct": 75.2,
-  "verdict": "RÄTT_PRIS",
+  "verdict": "ÖVERPRIS",
   "confidence": "medel",
   "expected_sale_price_sek": 308,
   "recommended_max_bid_sek": 360,
   "sample_size": 97,
+  "is_superfynd": false,
   "data_source": "comps",
-  "tailerd_url": "https://www.tailerd.se/?q=Acne%20Studios%20Jeans"
+  "tailerd_url": "https://www.tailerd.se/?q=Acne%20Studios%20jeans"
 }
 ```
 
@@ -102,11 +103,11 @@ Example verified response from `verify_garment_price`:
 
 | Tool | Access | Description |
 |---|---|---|
-| `verify_garment_price` | Public | Compare an asking price in SEK against verified market comps (`FYND`, `RÄTT_PRIS`, `ÖVERPRIS`, `OTILLRÄCKLIG_DATA`). |
+| `verify_garment_price` | Public | Compare an asking price in SEK against verified market comps (`FYND`, `RÄTT_PRIS`, `ÖVERPRIS`, `OTILLRÄCKLIG_DATA`). Accepts English or Swedish garment types. |
 | `check_true_size_and_shrinkage` | Public | Detect wool/cashmere shrinkage and true garment size from chest width in cm. |
-| `search_stitch_listings` | Public | Search active second-hand listings with brand/price/exclude filters and cross-platform deduplication. |
-| `search_exclusive_store_inventory` | Public | Search physical store inventory (Stadsmissionen) and non-Vinted/Tradera listings. |
-| `get_haggle_recommendation` | Public | Compute clearing price, recommended bid, and a polite Swedish haggle message. |
-| `forensic_image_verify` | API Key | AI garment inspection (brand, garment type, material, defects, authenticity indicator). |
+| `search_stitch_listings` | Public | Search active second-hand listings (English or Swedish queries) with brand, min/max price, size, store, and exclude filters plus cross-platform deduplication. |
+| `search_exclusive_store_inventory` | Public | Search physical store inventory (Stadsmissionen) and non-Vinted/Tradera listings (Sellpy, Plick) with min/max price and size filters. |
+| `get_haggle_recommendation` | Public | Compute clearing price, recommended bid, and a polite Swedish haggle message for an `item_id` returned by search. |
+| `forensic_image_verify` | API Key | AI garment inspection via `image_url`, `image_base64`, or `image_path` (brand, garment type, material, defects, authenticity indicator). |
 
 **Resource:** `tailerd://market-stats/summary` — indexed garments and unique brands in Tailerd's Swedish market database.
